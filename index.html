@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>截止时刻 · 把一句截止时间读清楚</title>
+  <meta name="description" content="把「2026年12月31日 23:59 北京时间」这类截止说明，读成上海时间和 UTC，并可下载日历提醒。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">截止时刻</p>
+    <h1>这句话到底几点截止？</h1>
+    <p class="lede">贴进报名通知、优惠说明或作业要求。没写时区时，会明确告诉你是按哪个时区理解的。</p>
+
+    <label for="q">截止说明</label>
+    <textarea id="q" rows="3" placeholder="例如：截止 2026年12月31日 23:59 北京时间"></textarea>
+
+    <div class="row">
+      <label for="tz">没写时区时按</label>
+      <select id="tz">
+        <option value="Asia/Shanghai">上海</option>
+        <option value="UTC">UTC</option>
+        <option value="Asia/Tokyo">东京</option>
+        <option value="America/New_York">纽约</option>
+        <option value="Europe/London">伦敦</option>
+        <option value="America/Los_Angeles">洛杉矶</option>
+      </select>
+      <button id="go" type="button">读一下</button>
+    </div>
+
+    <p class="hint">可以试：
+      <button type="button" class="ex">截止 2026年12月31日 23:59 北京时间</button>
+      <button type="button" class="ex">11:59 PM GMT on December 31, 2026</button>
+      <button type="button" class="ex">31/12/2026</button>
+    </p>
+
+    <section id="out" hidden>
+      <h2>读出来的结果</h2>
+      <dl>
+        <div><dt>上海时间</dt><dd id="sh"></dd></div>
+        <div><dt>UTC</dt><dd id="utc"></dd></div>
+        <div><dt>说明</dt><dd id="note"></dd></div>
+      </dl>
+      <button id="ics" type="button">下载日历提醒</button>
+    </section>
+    <p id="err" class="err" hidden></p>
+  </main>
+  <script src="parse.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

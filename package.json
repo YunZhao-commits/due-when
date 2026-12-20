@@ -1,0 +1,7 @@
+{
+  "name": "due-when",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把一句截止时间说明读成上海时间和 UTC",
+  "scripts": { "test": "node --test parse.test.js" }
+}
